@@ -1,0 +1,18 @@
+name: mera-pipeline
+on: 
+ push:
+   branches:
+     - main
+ workflow_dispatch:
+jobs:
+ my_job:
+  name: build stage
+  runs-on: self-hosted
+  steps:
+     - name: chekout code
+       uses: actions/checkout@v4
+     - name: terraform install
+       uses: hashicorp/setup-terraform@v2.0.3
+  
+   
+     
