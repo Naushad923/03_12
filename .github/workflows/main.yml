@@ -13,6 +13,16 @@ jobs:
        uses: actions/checkout@v4
      - name: terraform install
        uses: hashicorp/setup-terraform@v2.0.3
+
+     - name: azure login
+       uses: azure/login@v3
+       with:
+         {
+        "clientSecret":  "EHR8Q~Hvh2QIdTRHHhHRIMCtzv7oOXp4eXvLIbia",
+        "subscriptionId":  "d0144ed3-10d0-4a90-bc8c-c97202da235a",
+        "tenantId":  "6c37c872-4bbd-46e1-9ab2-36d19d68bd60",
+        "clientId":  "7e569ea9-bd96-4c00-8d37-0d9937870ecf"
+         }
   
    
      
