@@ -10,7 +10,7 @@ permissions:
 jobs:
  my_job:
   name: build stage
-  runs-on: ubuntu-latest
+  runs-on: self-hosted
   steps:
    - name: chekout code
      uses: actions/checkout@v4
