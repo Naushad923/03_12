@@ -32,5 +32,7 @@ jobs:
               "clientId": "7e569ea9-bd96-4c00-8d37-0d9937870ecf"
             }
 
-      - name: terraform init
+      - name: init
         run: terraform init
+      - name: plan
+        run: terraform plan       
