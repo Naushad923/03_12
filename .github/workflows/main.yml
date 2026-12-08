@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-  # workflow_dispatch:
 
 permissions:
   id-token: write
@@ -17,11 +16,11 @@ jobs:
     steps:
       - name: checkout code
         uses: actions/checkout@v4
-        with:
-          terraform_wrapper: false    
 
       - name: terraform install
         uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
 
       - name: azure login
         uses: azure/login@v3
@@ -36,5 +35,6 @@ jobs:
 
       - name: init
         run: terraform init
+
       - name: plan
-        run: terraform plan       
+        run: terraform plan
