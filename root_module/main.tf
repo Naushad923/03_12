@@ -1,5 +1,5 @@
-resource "azurerm_resource_group" "rg" {
-    for_each = var.resource_groups
-    name     = each.value.name
-    location = each.value.location
+module "rg_1st" {
+    source = "../child_module/azurerm_resource_group"
+    resource_group = var.resource_groups
+  
 }
