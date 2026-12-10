@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  my_job:
+  job1:
     name: build stage
     runs-on: self-hosted
     defaults:
@@ -39,8 +39,10 @@ jobs:
 
       - name: plan
         run: terraform plan
-      - name: apply
-        run: terraform apply -auto-approve
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: my_artifact      
         
 
 
