@@ -49,7 +49,7 @@ jobs:
           path: |
            ./root_module/tfplan
            ./root_module/tfplan.txt
-          archive: false
+          # archive: false
         
 
 
