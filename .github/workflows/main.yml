@@ -39,7 +39,7 @@ jobs:
         run: terraform init
 
       - name: plan
-        run: terraform plan
+        run: terraform plan -out=terraform.tfplan
 
       - uses: actions/upload-artifact@v7
         with:
