@@ -39,7 +39,9 @@ jobs:
         run: terraform init
 
       - name: plan
-        run: terraform plan -out=tfplan
+        run: |
+         terraform plan -out=tfplan
+         terraform show -no-color tfplan > tfplan.txt
 
       - uses: actions/upload-artifact@v7
         with:
