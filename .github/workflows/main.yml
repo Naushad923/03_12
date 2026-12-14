@@ -50,8 +50,30 @@ jobs:
            ./root_module/tfplan
            ./root_module/tfplan.txt
           # archive: false
-
   job2:
+    name: Manula approval  
+    needs: job1             # iske sath by default sucess ko consider krta h 
+    if: success()
+    runs-on: ubuntu:latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Request approval
+        uses: thomasvjoseph/manual-approval@v1.0.1
+        with:
+          INPUT_TITLE: "Manual Approval Request"
+          INPUT_BODY: "Please approve or reject by commenting 'yes' or 'no'."
+          # INPUT_ASSIGNEES: "user1,user2"
+          # INPUT_MIN_APPROVERS: 1
+          # INPUT_TIMEOUT: 10           
+
+
+
+
+
+  job3:
     needs: job1             # iske sath by default sucess ko consider krta h 
     if: success()
   
@@ -89,7 +111,8 @@ jobs:
       - name: Request approval
         uses: trstringer/manual-approval@v1                 # thomasvjoseph/manual-approval@v1.0.1
         with:
-          INPUT_TITLE: "Manual Approval Request"        
+          INPUT_TITLE: "Manual Approval Request" 
+          INPUT_ASSIGNEES: nausadalam1823@gmail.com
 
       - name: apply
         run: terraform apply -auto-approve tfplan 
