@@ -87,7 +87,7 @@ jobs:
           allow-no-subscriptions: false
 
       - name: Request approval
-        uses: thomasvjoseph/manual-approval@v1.0.1
+        uses: trstringer/manual-approval@v1                 # thomasvjoseph/manual-approval@v1.0.1
         with:
           INPUT_TITLE: "Manual Approval Request"        
 
