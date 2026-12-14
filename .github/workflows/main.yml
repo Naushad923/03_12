@@ -9,6 +9,7 @@ on:
 permissions:
   id-token: write
   contents: read
+  issues: write
   
 defaults:
   run:
@@ -64,7 +65,7 @@ jobs:
         with:
           INPUT_TITLE: "Manual Approval Request"
           INPUT_BODY: "Please approve or reject by commenting 'yes' or 'no'."
-          # INPUT_ASSIGNEES: "user1,user2"
+          INPUT_ASSIGNEES: "Naushad923"
           # INPUT_MIN_APPROVERS: 1
           # INPUT_TIMEOUT: 10           
 
