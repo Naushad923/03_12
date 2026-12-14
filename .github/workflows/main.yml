@@ -54,8 +54,7 @@ jobs:
     name: Manula approval  
     needs: job1             # iske sath by default sucess ko consider krta h 
     if: success()
-    runs-on: ubuntu:latest
-    
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -74,7 +73,7 @@ jobs:
 
 
   job3:
-    needs: job1             # iske sath by default sucess ko consider krta h 
+    needs: job2             # iske sath by default sucess ko consider krta h 
     if: success()
   
     name: deployment stage
@@ -83,6 +82,14 @@ jobs:
     steps:
       - name: checkout code
         uses: actions/checkout@v4   
+        
+      - name: azure login
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          allow-no-subscriptions: false        
         
       - name: terraform install
         uses: hashicorp/setup-terraform@v4
@@ -98,21 +105,6 @@ jobs:
         with:
          name: my_artifact
          path: ./root_module
-
-
-      - name: azure login
-        uses: azure/login@v3
-        with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-          allow-no-subscriptions: false
-
-      - name: Request approval
-        uses: trstringer/manual-approval@v1                 # thomasvjoseph/manual-approval@v1.0.1
-        with:
-          INPUT_TITLE: "Manual Approval Request" 
-          INPUT_ASSIGNEES: nausadalam1823@gmail.com
 
       - name: apply
         run: terraform apply -auto-approve tfplan 
