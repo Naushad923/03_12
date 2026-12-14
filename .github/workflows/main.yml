@@ -64,6 +64,8 @@ jobs:
         
       - name: terraform install
         uses: hashicorp/setup-terraform@v4
+        with: 
+         terraform_wrapper: false
         
       - name: init
         run: |
