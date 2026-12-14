@@ -9,14 +9,14 @@ on:
 permissions:
   id-token: write
   contents: read
-
+  
+defaults:
+  run:
+    working-directory: ./root_module
 jobs:
   job1:
     name: build stage
     runs-on: self-hosted
-    defaults:
-      run:
-        working-directory: ./root_module
         
     steps:
       - name: checkout code
@@ -50,6 +50,39 @@ jobs:
            ./root_module/tfplan
            ./root_module/tfplan.txt
           # archive: false
+
+  job2:
+    needs: job1             # iske sath by default sucess ko consider krta h 
+    if: success()
+  
+    name: deployment stage
+    runs-on: self-hosted
+        
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4   
+        
+      - name: terraform install
+        uses: hashicorp/setup-terraform@v4
+        
+      - name: init
+        run: |
+         terraform init 
+
+      - name: articat download
+        uses: actions/download-artifact@v8
+        with:
+         name: my_artifact
+         path: ./root_module
+
+      - name: apply
+        run: terraform apply -auto-approve tfplan 
+         
+
+         
+          
+
+          
         
 
 
