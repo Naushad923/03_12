@@ -86,7 +86,10 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
           allow-no-subscriptions: false
 
-          
+      - name: Request approval
+        uses: thomasvjoseph/manual-approval@v1.0.1
+        with:
+          INPUT_TITLE: "Manual Approval Request"        
 
       - name: apply
         run: terraform apply -auto-approve tfplan 
